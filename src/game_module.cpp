@@ -113,8 +113,8 @@ static void game_on_update(void* raw_state, const CF_GameHostContext* host)
 	char mode_buf[128];
 	snprintf(mode_buf, sizeof(mode_buf), "Mode: %s", k_scale_mode_names[state->scale_mode]);
 	draw_text(mode_buf, V2(-hw + 10, hh - 20.0f), -1);
-	draw_text("Press 23423234 to cycle modes2", V2(-hw + 10, hh - 40.0f), -1);
-	draw_text("Edit game_module.cpp and rebuild to hot-reload", V2(-hw + 10, hh - 60.0f), -1);
+	draw_text("Press to cycle modes", V2(-hw + 10, hh - 40.0f), -1);
+	draw_text("Edit game_module.cpp to hot-reload", V2(-hw + 10, hh - 60.0f), -1);
 	draw_pop_color();
 
 	render_to(state->canvas, true);

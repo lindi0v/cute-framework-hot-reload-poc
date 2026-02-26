@@ -47,6 +47,7 @@ set_target_properties(${PROJECT_NAME}_game PROPERTIES OUTPUT_NAME "${PROJECT_NAM
 add_executable(
 	${PROJECT_NAME}
 	src/main.cpp
+	src/hot_reload_runtime.cpp
 )
 
 # Our source code will be in the `src` folder.

@@ -14,7 +14,8 @@ That's it! Feel free to skip the rest of this page if you're comfortable. The re
 
 This template now includes a reusable C++ hot reload setup (no external tools required).
 
-- Host runtime: `src/main.cpp`
+- Reusable runtime module: `src/hot_reload_runtime.h`, `src/hot_reload_runtime.cpp`
+- Host entrypoint using runtime: `src/main.cpp`
 - Reloadable game module: `src/game_module.cpp`
 - Shared API contract: `src/hot_reload_api.h`
 
@@ -34,9 +35,10 @@ Default controls:
 To adapt this template for another project:
 
 1. Keep `src/hot_reload_api.h` as the shared ABI between host and module.
-2. Put gameplay code into `src/game_module.cpp` callbacks (`on_load`, `on_update`, `on_unload`).
-3. Keep engine/app lifecycle and dynamic loading in `src/main.cpp`.
-4. Rename the CMake project name as usual; the dynamic library target follows `<project>_game`.
+2. Add `src/hot_reload_runtime.h/.cpp` to your host executable target.
+3. Put gameplay code into `src/game_module.cpp` callbacks (`on_load`, `on_update`, `on_unload`).
+4. Keep engine/app lifecycle in `src/main.cpp` and call `HotReloadRuntime::tick` from the main loop.
+5. Rename the CMake project name as usual; the dynamic library target follows `<project>_game`.
 
 You can use this code snippet for your initial `main.cpp`.
 
