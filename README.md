@@ -1,4 +1,4 @@
-# Cute Framework Hot Reload
+# Cute Framework Hot Reload PoC
 
 C++ hot reload setup.
 
