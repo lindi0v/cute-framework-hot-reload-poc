@@ -1,5 +1,7 @@
 # Cute Framework Hot Reload PoC
 
+**Implemented only for linux/macos**
+
 C++ hot reload setup.
 
 - Reusable runtime module: `src/hot_reload_runtime.h`, `src/hot_reload_runtime.cpp`
