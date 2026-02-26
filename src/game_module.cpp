@@ -79,8 +79,14 @@ static void game_on_load(void* raw_state, bool first_load)
 	GameState* state = (GameState*)raw_state;
 	if (first_load || !state->initialized)
 	{
-		state->game_w = 320;
-		state->game_h = 240;
+		int window_w = 0;
+		int window_h = 0;
+		app_get_size(&window_w, &window_h);
+		if (window_w <= 0) window_w = 1280;
+		if (window_h <= 0) window_h = 720;
+
+		state->game_w = window_w;
+		state->game_h = window_h;
 		state->scale_mode = SCALE_MODE_LETTERBOX;
 		state->canvas = make_canvas(canvas_defaults(state->game_w, state->game_h));
 		state->initialized = true;
@@ -91,6 +97,18 @@ static void game_on_update(void* raw_state, const CF_GameHostContext* host)
 {
 	GameState* state = (GameState*)raw_state;
 	state->pulse += host->dt;
+
+	int window_w = 0;
+	int window_h = 0;
+	app_get_size(&window_w, &window_h);
+	bool size_or_dpi_changed = app_was_resized() || app_dpi_scale_was_changed();
+	if (size_or_dpi_changed && window_w > 0 && window_h > 0 && (window_w != state->game_w || window_h != state->game_h))
+	{
+		destroy_canvas(state->canvas);
+		state->game_w = window_w;
+		state->game_h = window_h;
+		state->canvas = make_canvas(canvas_defaults(state->game_w, state->game_h));
+	}
 
 	if (key_just_pressed(CF_KEY_SPACE))
 	{
@@ -119,9 +137,6 @@ static void game_on_update(void* raw_state, const CF_GameHostContext* host)
 
 	render_to(state->canvas, true);
 
-	int window_w = 0;
-	int window_h = 0;
-	app_get_size(&window_w, &window_h);
 	app_set_canvas_size(window_w, window_h);
 	CF_V2 dest = calculate_dest_size(state->game_w, state->game_h, window_w, window_h, state->scale_mode);
 
